@@ -1,0 +1,11 @@
+{
+  "epochs": 50,
+  "batch_size": 128,
+  "seed": 42,
+  "strategy": "full fine tuning",
+  "optimizer": "Adam",
+  "loss_fn": "CrossEntropyLoss",
+  "min_delta": 0.0001,
+  "scheduler": "plateau",
+  "num_classes": 196
+}
