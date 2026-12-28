@@ -4,6 +4,7 @@ import tempfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+import torch
 
 
 ALLOWED_STRATEGIES = frozenset({
@@ -31,6 +32,7 @@ ALLOWED_SCHEDULERS = frozenset({
     "ExponentialLR",
     "OneCycleLR",
 })
+
 NUM_CLASSES = 196
 
 
@@ -44,6 +46,14 @@ class Configs:
     loss_fn: str = "CrossEntropyLoss"
     min_delta: float = 1e-4
     scheduler: str = "plateau"
+    alpha: int = 0.2
+    train_suffel: bool = True
+    val_suffel: bool = False
+    test_shuffel: bool = False
+    patience: int = 10
+    mode: str = "min"
+    factor: int = 0.5
+    pin: int = 2
     num_classes: int = field(default=NUM_CLASSES, init=False)
 
     def __post_init__(self) -> None:
@@ -70,6 +80,7 @@ class Configs:
             "loss_fn": ALLOWED_LOSS_FUNCTIONS,
             "scheduler": ALLOWED_SCHEDULERS,
         }
+
         for field_name, allowed_values in allowed_by_field.items():
             value = getattr(self, field_name)
             if value not in allowed_values:

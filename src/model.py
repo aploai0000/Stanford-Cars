@@ -49,3 +49,10 @@ def model_train_partial_fine_tuning(model):
     model.eval()
     model.fc.train()
     model.layer4.train()
+
+def freeze_head(model):
+    model.fc = nn.Identity()
+def unfreeze_head(model, num_classes):
+    in_f = model.fc.in_features
+    model.fc = nn.Linear(in_f, num_classes)
+    

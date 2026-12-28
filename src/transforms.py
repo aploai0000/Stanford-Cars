@@ -1,6 +1,6 @@
 from torchvision import transforms
 from torchvision.models import ResNet50_Weights
-
+import torch
 
 def build_train_transform():
     std = ResNet50_Weights.IMAGENET1K_V2.transforms().std
@@ -22,3 +22,16 @@ def build_train_transform():
 def build_eval_transform():
     transform = ResNet50_Weights.IMAGENET1K_V2.transforms()
     return transform
+
+def mix_up_data(image, label, alpha=1):
+    indes = torch.randperm(image.size(0), device=image.device)
+    image_a = image
+    image_b = image[indes]
+    label_a = label
+    label_b = label[indes]
+    if alpha > 0:
+        lam = torch.distributions.Beta(alpha, alpha).sample().item()
+    else:
+        lam = 1
+    mix_image = image_a * lam + (1 - lam) * image_b
+    return mix_image, lam, label_a, label_b
